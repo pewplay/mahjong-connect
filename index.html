@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mahjong Connect</title>
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --bg: #123a2c; --accent: #e0b45a; }</style>
+</head>
+<body>
+  <main id="game-container">
+    <canvas id="game" aria-label="Mahjong Connect game area"></canvas>
+
+    <div class="topbar">
+      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+    </div>
+
+    <!-- Menu / pausa / fine partita -->
+    <div id="overlay" class="overlay">
+      <div class="overlay-content">
+        <h1 id="overlay-title"></h1>
+        <p id="overlay-text"></p>
+        <div id="overlay-choices"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
+  <script>window.PP_INFO = {"howToPlay": "Tap two identical tiles to remove them. They must be connectable by a line with no more than two turns that passes only through empty spaces or around the edge of the board. Clear every tile to win.", "controls": [{"input": "Tap a tile", "action": "Select it"}, {"input": "Tap its match", "action": "Remove the pair"}, {"input": "Hint button / H", "action": "Show a possible pair"}, {"input": "Shuffle button / S", "action": "Rearrange the remaining tiles"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["Clear tiles along the edges first: they open lines around the board.", "Pairs next to each other can always be matched.", "Do not leave the last tiles of a kind blocking each other.", "Quick matches in a row build a combo."]};</script>
+  <script src="kit.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
