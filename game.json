@@ -2,8 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Mahjong Connect",
   "description": "Clear the board by linking matching mahjong tiles with a line of no more than two turns. Always solvable deals. Free in your browser.",
-  "about": "Mahjong Connect is the tile-matching game also known as Shisen-sho, played with a full set of ivory mahjong tiles backed in jade green. The tiles are laid flat in a rectangle, and your goal is to remove them all in pairs.\n\nTwo identical tiles can be removed when they can be joined by a line made of at most three straight segments, which means no more than two right-angle turns. The line may only pass through empty spaces, but it is allowed to travel around the outside of the board. A golden trail shows the connection every time you make a match.\n\nThe tiles include dots, bamboo with the little bird on the One, characters written with real Chinese numerals, the four winds and the three dragons. Every deal is built backwards from an empty board, so it can always be cleared. Use hints when you are stuck and up to three shuffles, and chain quick matches together for combo points.",
-  "howToPlay": "Tap two identical tiles to remove them. They must be connectable by a line with no more than two turns that passes only through empty spaces or around the edge of the board. Clear every tile to win.",
+  "about": "Mahjong Connect is the tile-matching game also known as Shisen-sho, played with a full set of ivory mahjong tiles backed in jade green. The tiles are laid flat in a rectangle, and your goal is to remove them all in pairs.\n\nTwo identical tiles can be removed when they can be joined by a line made of at most three straight segments, which means no more than two right-angle turns. The line may only pass through empty spaces, but it is allowed to travel around the outside of the board. A golden trail shows the connection every time you make a match.\n\nThe tiles include dots, bamboo with the little bird on the One, characters written with real Chinese numerals, the four winds and the three dragons. Every deal is built backwards from an empty board, so it can always be cleared. Use hints when you are stuck (asking again about the same pair is free), up to three shuffles that always keep the board solvable, and Undo if you change your mind. Chain quick matches together for combo points, and pick the game back up later with Continue: the board is saved automatically.",
+  "howToPlay": "Tap two identical tiles to remove them. They must be connectable by a line with no more than two turns that passes only through empty spaces or around the edge of the board. Clear every tile to win. Hints cost 20 points, shuffles keep the board solvable, and Undo takes back the last pair.",
   "controls": [
     {
       "input": "Tap a tile",
@@ -14,23 +14,36 @@
       "action": "Remove the pair"
     },
     {
+      "input": "Arrow keys + Enter",
+      "action": "Move the cursor and select a tile"
+    },
+    {
       "input": "Hint button / H",
-      "action": "Show a possible pair"
+      "action": "Show a possible pair (−20 points, repeat is free)"
     },
     {
       "input": "Shuffle button / S",
-      "action": "Rearrange the remaining tiles"
+      "action": "Rearrange the remaining tiles, always solvable"
+    },
+    {
+      "input": "Undo button / Z",
+      "action": "Take back the last pair"
     },
     {
       "input": "Esc / P",
       "action": "Pause"
+    },
+    {
+      "input": "M",
+      "action": "Sound on/off"
     }
   ],
   "tips": [
     "Clear tiles along the edges first: they open lines around the board.",
     "Pairs next to each other can always be matched.",
     "Do not leave the last tiles of a kind blocking each other.",
-    "Quick matches in a row build a combo."
+    "Quick matches in a row build a combo.",
+    "Stuck with no moves? A shuffle rebuilds the remaining tiles so the board can still be cleared."
   ],
   "faq": [
     {
@@ -57,11 +70,11 @@
   "author": "PewPlay",
   "playMode": "SinglePlayer",
   "orientation": "any",
-  "cover": "cover.jpg",
+  "cover": "cover.png",
   "screenshots": [
-    "screenshots/1.jpg",
-    "screenshots/2.jpg",
-    "screenshots/3.jpg"
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
   ],
   "added": "2026-12-01",
   "draft": false
