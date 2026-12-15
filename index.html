@@ -1,36 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123a2c">
   <title>Mahjong Connect</title>
+  <script src="ui/pewplay-theme.js"></script>
+  <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
-  <style>:root { --bg: #123a2c; --accent: #e0b45a; }</style>
 </head>
 <body>
-  <main id="game-container">
-    <canvas id="game" aria-label="Mahjong Connect game area"></canvas>
+  <!-- Original PewPlay mark: two ivory tiles joined by a golden two-bend line. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-mahjong" viewBox="0 0 100 100">
+        <rect width="100" height="100" rx="20" fill="#123a2c"/>
+        <rect x="10" y="12" width="30" height="42" rx="5" fill="#1e7a4a"/>
+        <rect x="7" y="9" width="30" height="42" rx="5" fill="#f7efdb"/>
+        <circle cx="22" cy="30" r="10" fill="#c83a2a"/>
+        <circle cx="22" cy="30" r="7" fill="#fdf8ea"/>
+        <circle cx="22" cy="30" r="4.5" fill="#c83a2a"/>
+        <rect x="63" y="49" width="30" height="42" rx="5" fill="#1e7a4a"/>
+        <rect x="60" y="46" width="30" height="42" rx="5" fill="#f7efdb"/>
+        <circle cx="75" cy="67" r="10" fill="#c83a2a"/>
+        <circle cx="75" cy="67" r="7" fill="#fdf8ea"/>
+        <circle cx="75" cy="67" r="4.5" fill="#c83a2a"/>
+        <path d="M22 51 V84 H75 V88" fill="none" stroke="#ffd860" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
 
-    <div class="topbar">
-      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
-      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+  <main id="app">
+    <p id="sr-status" class="sr-only" aria-live="polite"></p>
+
+    <div id="hud" class="hidden">
+      <span id="hud-tiles" class="chip">60 tiles</span>
+      <span id="hud-time" class="chip">0:00</span>
+      <span id="hud-score" class="chip">0 pts</span>
     </div>
 
-    <!-- Menu / pausa / fine partita -->
-    <div id="overlay" class="overlay">
-      <div class="overlay-content">
-        <h1 id="overlay-title"></h1>
-        <p id="overlay-text"></p>
-        <div id="overlay-choices"></div>
-        <div id="overlay-buttons"></div>
+    <div id="corner" class="hidden">
+      <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <section id="stage" class="hidden" aria-label="Mahjong Connect board">
+      <canvas id="game" role="img" aria-label="Mahjong tiles laid flat. Tap two identical tiles that can be joined by a line with no more than two turns. Arrow keys move a cursor, Enter selects a tile."></canvas>
+    </section>
+
+    <p id="msg" class="hidden" role="status"></p>
+
+    <nav id="bar" class="hidden" aria-label="Game actions">
+      <button id="btn-hint" class="bar-btn" type="button">Hint −20</button>
+      <button id="btn-shuffle" class="bar-btn" type="button">Shuffle (3)</button>
+      <button id="btn-undo" class="bar-btn" type="button">Undo</button>
+    </nav>
+
+    <section id="start" class="pp-start" aria-labelledby="start-title">
+      <div class="pp-start-inner">
+        <header class="pp-start-head">
+          <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-mahjong"/></svg>
+          <div>
+            <h1 id="start-title" class="pp-start-title">Mahjong Connect</h1>
+            <p class="pp-start-lead">Remove identical tiles in pairs. A pair counts only if a line with no more than two turns can join them through empty spaces — it may also run around the outside of the board.</p>
+          </div>
+        </header>
+
+        <button id="btn-continue" class="pp-btn primary hidden" type="button">Continue</button>
+
+        <div class="pp-modes">
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true">
+              <rect width="160" height="90" fill="#17452f"/>
+              <g fill="#f7efdb"><rect x="28" y="18" width="22" height="30" rx="4"/><rect x="54" y="18" width="22" height="30" rx="4"/><rect x="80" y="18" width="22" height="30" rx="4"/><rect x="106" y="18" width="22" height="30" rx="4"/><rect x="41" y="52" width="22" height="30" rx="4"/><rect x="67" y="52" width="22" height="30" rx="4"/><rect x="93" y="52" width="22" height="30" rx="4"/></g>
+              <circle cx="39" cy="33" r="7" fill="#c83a2a"/><circle cx="117" cy="33" r="7" fill="#c83a2a"/>
+              <path d="M39 48 V72 H117 V48" fill="none" stroke="#ffd860" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+            <h2 class="pp-mode-title">Small</h2>
+            <p class="pp-mode-text">60 tiles, a quick game. <span id="best-0"></span></p>
+            <button id="btn-size-0" class="pp-btn primary" type="button">Play Small</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true">
+              <rect width="160" height="90" fill="#123a2c"/>
+              <g fill="#f7efdb"><rect x="16" y="14" width="20" height="27" rx="4"/><rect x="40" y="14" width="20" height="27" rx="4"/><rect x="64" y="14" width="20" height="27" rx="4"/><rect x="88" y="14" width="20" height="27" rx="4"/><rect x="112" y="14" width="20" height="27" rx="4"/><rect x="28" y="48" width="20" height="27" rx="4"/><rect x="52" y="48" width="20" height="27" rx="4"/><rect x="76" y="48" width="20" height="27" rx="4"/><rect x="100" y="48" width="20" height="27" rx="4"/></g>
+              <g fill="#2a8a4a"><rect x="47" y="20" width="6" height="15" rx="3"/><rect x="107" y="54" width="6" height="15" rx="3"/></g>
+              <path d="M50 41 V62 H110" fill="none" stroke="#ffd860" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+            <h2 class="pp-mode-title">Medium</h2>
+            <p class="pp-mode-text">112 tiles for a longer clear. <span id="best-1"></span></p>
+            <button id="btn-size-1" class="pp-btn primary" type="button">Play Medium</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true">
+              <rect width="160" height="90" fill="#0e2f23"/>
+              <g fill="#f7efdb"><rect x="10" y="12" width="18" height="24" rx="3"/><rect x="32" y="12" width="18" height="24" rx="3"/><rect x="54" y="12" width="18" height="24" rx="3"/><rect x="76" y="12" width="18" height="24" rx="3"/><rect x="98" y="12" width="18" height="24" rx="3"/><rect x="120" y="12" width="18" height="24" rx="3"/><rect x="21" y="42" width="18" height="24" rx="3"/><rect x="43" y="42" width="18" height="24" rx="3"/><rect x="65" y="42" width="18" height="24" rx="3"/><rect x="87" y="42" width="18" height="24" rx="3"/><rect x="109" y="42" width="18" height="24" rx="3"/><rect x="54" y="70" width="18" height="14" rx="3"/><rect x="76" y="70" width="18" height="14" rx="3"/></g>
+              <rect x="79" y="17" width="12" height="14" fill="none" stroke="#1f6aa8" stroke-width="3"/>
+              <rect x="90" y="47" width="12" height="14" fill="none" stroke="#1f6aa8" stroke-width="3"/>
+              <path d="M85 36 V54 H96" fill="none" stroke="#ffd860" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+            <h2 class="pp-mode-title">Large</h2>
+            <p class="pp-mode-text">136 tiles: the full set. <span id="best-2"></span></p>
+            <button id="btn-size-2" class="pp-btn primary" type="button">Play Large</button>
+          </article>
+        </div>
+
+        <p id="record" class="pp-start-foot"></p>
+      </div>
+    </section>
+
+    <div id="overlay" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-mahjong"/></svg>
+          <div id="ov-title" class="pp-eyebrow"></div>
+          <h1 id="ov-name" class="pp-title">Mahjong Connect</h1>
+        </div>
+        <p id="ov-text" class="pp-text"></p>
+        <div id="actions" class="pp-actions">
+          <button id="ov-primary" class="pp-btn primary" type="button">Resume</button>
+          <button id="ov-secondary" class="pp-btn" type="button">New board</button>
+          <button id="ov-menu" class="pp-btn" type="button">Main menu</button>
+        </div>
       </div>
     </div>
+    <div id="confetti" aria-hidden="true"></div>
   </main>
 
-  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
-  <script>window.PP_INFO = {"howToPlay": "Tap two identical tiles to remove them. They must be connectable by a line with no more than two turns that passes only through empty spaces or around the edge of the board. Clear every tile to win.", "controls": [{"input": "Tap a tile", "action": "Select it"}, {"input": "Tap its match", "action": "Remove the pair"}, {"input": "Hint button / H", "action": "Show a possible pair"}, {"input": "Shuffle button / S", "action": "Rearrange the remaining tiles"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["Clear tiles along the edges first: they open lines around the board.", "Pairs next to each other can always be matched.", "Do not leave the last tiles of a kind blocking each other.", "Quick matches in a row build a combo."]};</script>
-  <script src="kit.js"></script>
-  <script src="art.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
