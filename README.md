@@ -6,7 +6,7 @@ Clear the board by linking matching mahjong tiles with a line of no more than tw
 
 ## How to play
 
-Tap two identical tiles to remove them. They must be connectable by a line with no more than two turns that passes only through empty spaces or around the edge of the board. Clear every tile to win. Hints cost 20 points, shuffles keep the board solvable, and Undo takes back the last pair.
+Tap two identical tiles to remove them. They must be connectable by a line with no more than two turns that passes only through empty spaces or around the edge of the board. Clear every tile to win. Hints cost 20 points, shuffles keep the board solvable, and Undo takes back the last pair. Your score sits big at the top of the screen, with tiles left and the clock beside it; the red button at the top right switches to fullscreen where supported.
 
 | Input | Action |
 |---|---|
@@ -16,7 +16,8 @@ Tap two identical tiles to remove them. They must be connectable by a line with 
 | Hint button / H | Show a possible pair (−20 points, repeat is free) |
 | Shuffle button / S | Rearrange the remaining tiles, always solvable |
 | Undo button / Z | Take back the last pair |
-| Esc / P | Pause |
+| Esc / P | Pause — in fullscreen, Esc leaves fullscreen first |
+| Red fullscreen button (top right) | Enter or leave fullscreen, where supported |
 | M | Sound on/off |
 
 ## Run it locally
