@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Mahjong Connect",
   "description": "Clear the board by linking matching mahjong tiles with a line of no more than two turns. Always solvable deals. Free in your browser.",
-  "about": "Mahjong Connect is the tile-matching game also known as Shisen-sho, played with a full set of ivory mahjong tiles backed in jade green. The tiles are laid flat in a rectangle, and your goal is to remove them all in pairs.\n\nTwo identical tiles can be removed when they can be joined by a line made of at most three straight segments, which means no more than two right-angle turns. The line may only pass through empty spaces, but it is allowed to travel around the outside of the board. A golden trail shows the connection every time you make a match.\n\nThe tiles include dots, bamboo with the little bird on the One, characters written with real Chinese numerals, the four winds and the three dragons. Every deal is built backwards from an empty board, so it can always be cleared. Use hints when you are stuck (asking again about the same pair is free), up to three shuffles that always keep the board solvable, and Undo if you change your mind. Chain quick matches together for combo points, and pick the game back up later with Continue: the board is saved automatically.",
+  "about": "Mahjong Connect is the tile-matching game also known as Shisen-sho, played with a full set of ivory mahjong tiles backed in jade green. The tiles are laid flat in a rectangle, and your goal is to remove them all in pairs.\n\nTwo identical tiles can be removed when they can be joined by a line made of at most three straight segments, which means no more than two right-angle turns. The line may only pass through empty spaces, but it is allowed to travel around the outside of the board. A golden trail shows the connection every time you make a match.\n\nThe tiles include dots, bamboo with the little bird on the One, characters written with real Chinese numerals, the four winds and the three dragons. Every deal is built backwards from an empty board, so it can always be cleared. Use hints when you are stuck (asking again about the same pair is free), up to three shuffles that always keep the board solvable, and Undo if you change your mind. Chain quick matches together for combo points — your score sits big at the top of the screen, with tiles left and the clock beside it, on a jade felt table. Pick the game back up later with Continue: the board is saved automatically. The red button at the top right switches to fullscreen where the browser supports it.",
   "howToPlay": "Tap two identical tiles to remove them. They must be connectable by a line with no more than two turns that passes only through empty spaces or around the edge of the board. Clear every tile to win. Hints cost 20 points, shuffles keep the board solvable, and Undo takes back the last pair.",
   "controls": [
     {
@@ -31,11 +31,15 @@
     },
     {
       "input": "Esc / P",
-      "action": "Pause"
+      "action": "Pause — in fullscreen, Esc leaves fullscreen first"
     },
     {
       "input": "M",
       "action": "Sound on/off"
+    },
+    {
+      "input": "Red fullscreen button (top right)",
+      "action": "Enter or leave fullscreen, where supported"
     }
   ],
   "tips": [
@@ -57,6 +61,10 @@
     {
       "question": "How is this different from Mahjong Solitaire?",
       "answer": "In Mahjong Connect the tiles lie flat in one layer and pairs are matched by connecting them with a short line, instead of picking free tiles from a stacked layout."
+    },
+    {
+      "question": "Can I play Mahjong Connect fullscreen?",
+      "answer": "Yes, where your browser supports it: tap the red fullscreen button at the top right, in the menu or mid-game. Press Esc or tap it again to leave; on iPhone Safari the button is hidden because element fullscreen is not available. On a phone in landscape the Hint, Shuffle and Undo buttons move to a column on the right so the board keeps the full height."
     }
   ],
   "category": "Puzzle",
