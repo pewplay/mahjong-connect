@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Mahjong Connect",
-  "description": "Clear the board by linking matching mahjong tiles with a line of no more than two turns. Always solvable deals. Free in your browser.",
-  "about": "Mahjong Connect is the tile-matching game also known as Shisen-sho, played with a full set of ivory mahjong tiles backed in jade green. The tiles are laid flat in a rectangle, and your goal is to remove them all in pairs.\n\nTwo identical tiles can be removed when they can be joined by a line made of at most three straight segments, which means no more than two right-angle turns. The line may only pass through empty spaces, but it is allowed to travel around the outside of the board. A golden trail shows the connection every time you make a match.\n\nThe tiles include dots, bamboo with the little bird on the One, characters written with real Chinese numerals, the four winds and the three dragons. Every deal is built backwards from an empty board, so it can always be cleared. Use hints when you are stuck (asking again about the same pair is free), up to three shuffles that always keep the board solvable, and Undo if you change your mind. Chain quick matches together for combo points — your score sits big at the top of the screen, with tiles left and the clock beside it, on a jade felt table. Pick the game back up later with Continue: the board is saved automatically. The red button at the top right switches to fullscreen where the browser supports it.",
-  "howToPlay": "Tap two identical tiles to remove them. They must be connectable by a line with no more than two turns that passes only through empty spaces or around the edge of the board. Clear every tile to win. Hints cost 20 points, shuffles keep the board solvable, and Undo takes back the last pair.",
+  "seoTitle": "Mahjong Connect: Free Shisen-Sho Tile Puzzle",
+  "description": "Mahjong Connect is a free online Shisen-sho puzzle: link matching tiles with a line of no more than two turns. Every deal is solvable.",
+  "about": "Mahjong Connect is the tile-matching game also known as Shisen-sho, played with a full set of ivory mahjong tiles backed in jade green. The tiles are laid flat in a rectangle, and your goal is to remove them all in pairs.\n\nTwo identical tiles can be removed when they can be joined by a line made of at most three straight segments, which means no more than two right-angle turns. The line may only pass through empty spaces, but it is allowed to travel around the outside of the board. A golden trail shows the connection every time you make a match.\n\nThe tiles include dots, bamboo with the little bird on the One, characters written with real Chinese numerals, the four winds and the three dragons. Every deal is built backwards from an empty board, so it can always be cleared. Use hints when you are stuck (asking again about the same pair is free), up to three shuffles that always keep the board solvable, and Undo if you change your mind. Chain quick matches together for combo points — your score sits big at the top of the screen, with tiles left and the clock beside it, on a jade felt table. Pick the game back up later with Continue: the board is saved automatically.",
+  "howToPlay": "The goal of Mahjong Connect is to clear the board by removing identical tiles in pairs. Tap one tile and then its match. A pair counts only if a line with no more than two turns can join them through empty spaces or around the outside edge. Every deal can be cleared.\n\nYou win when all tiles are gone. Quick matches in a row earn combo points. A hint shows a possible pair and costs 20 points, though repeating the same pair is free. You have up to three shuffles, each keeping the board solvable, and Undo takes back the last pair. The clock and remaining tiles are tracked, and your board is saved automatically so you can continue later.",
   "controls": [
     {
       "input": "Tap a tile",
@@ -50,6 +51,14 @@
     "Stuck with no moves? A shuffle rebuilds the remaining tiles so the board can still be cleared."
   ],
   "faq": [
+    {
+      "question": "How do you play Mahjong Connect?",
+      "answer": "Find two identical tiles that can be linked by up to three straight segments, then tap both to remove them. Keep matching until the board is empty."
+    },
+    {
+      "question": "Is Mahjong Connect the same as Shisen-sho?",
+      "answer": "Yes. Shisen-sho is another name for this tile matching puzzle, in which pairs are removed when a path with at most two right-angle turns connects them."
+    },
     {
       "question": "Is Mahjong Connect free to play?",
       "answer": "Yes. Mahjong Connect is free and runs in your browser, with no download or account."
